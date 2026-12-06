@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="JARVIS — your personal voice-controlled AI assistant.">
+  <title>JARVIS — Personal AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="JARVIS home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>JARVIS<span class="brand-sub">PERSONAL AI</span></span>
+      </a>
+      <div class="top-status"><span class="live-dot"></span><span id="systemStatus">SYSTEM READY</span></div>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR VOICE. YOUR COMMAND.</div>
+      <h1>How can I <span>help you?</span></h1>
+      <p class="hero-copy">Your personal AI interface. Speak naturally, ask anything, or let JARVIS look through your camera.</p>
+    </section>
+
+    <section class="assistant-panel">
+      <div class="orb-wrap">
+        <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+        <div class="orb" id="orb"><div class="orb-core"></div><div class="orb-glint"></div></div>
+        <div class="orb-label" id="orbLabel">STANDBY</div>
+      </div>
+      <div class="voice-controls">
+        <button class="mic-button" id="micBtn" aria-label="Start voice input">
+          <span class="mic-icon">🎙</span><span id="micText">TAP TO SPEAK</span>
+        </button>
+        <div class="voice-hint" id="voiceHint">Press the button and say a command</div>
+      </div>
+      <div class="transcript" id="transcript"><span class="transcript-label">YOU SAID</span><span id="transcriptText">Waiting for your command…</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="chat-card panel">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">CONVERSATION</span><h2>Talk to JARVIS</h2></div>
+          <button class="text-btn" id="clearChat">CLEAR CHAT</button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message assistant"><div class="avatar">J</div><div class="bubble"><span class="message-name">JARVIS</span>Hello. I'm online and ready. Ask me a question or give me a browser command.</div></div>
+        </div>
+        <form class="composer" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Ask me anything…" autocomplete="off" aria-label="Message JARVIS">
+          <button class="send-btn" type="submit" aria-label="Send message">↑</button>
+        </form>
+      </div>
+
+      <aside class="side-column">
+        <div class="camera-card panel">
+          <div class="panel-heading compact"><div><span class="panel-kicker">COMPUTER VISION</span><h2>Camera scan</h2></div><span class="tiny-status" id="cameraStatus">OFFLINE</span></div>
+          <div class="camera-view" id="cameraView">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-symbol">◎</span><span>Camera is standing by</span><small>Allow camera access to begin</small></div>
+            <div class="camera-frame"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="camera-actions">
+            <button class="secondary-btn" id="cameraBtn">START CAMERA</button>
+            <button class="primary-btn" id="captureBtn" disabled>SCAN & ASK AI</button>
+          </div>
+          <p class="small-note">Camera frames are sent only when you press Scan & Ask AI.</p>
+        </div>
+
+        <div class="commands-card panel">
+          <div class="panel-heading compact"><div><span class="panel-kicker">QUICK REFERENCE</span><h2>Try saying</h2></div></div>
+          <div class="command-list">
+            <button class="command" data-command="Open YouTube"><span>↗</span><span>“Open YouTube”</span><b>↗</b></button>
+            <button class="command" data-command="Search Minecraft on YouTube"><span>⌕</span><span>“Search Minecraft on YouTube”</span><b>↗</b></button>
+            <button class="command" data-command="Open Google"><span>◎</span><span>“Open Google”</span><b>↗</b></button>
+            <button class="command" data-command="Scroll down"><span>↓</span><span>“Scroll down”</span><b>↗</b></button>
+            <button class="command" data-command="Go back"><span>←</span><span>“Go back”</span><b>↗</b></button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer><span>JARVIS AI INTERFACE <b>•</b> BUILT FOR YOU</span><span id="clock">--:--:--</span></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-head"><div><span class="panel-kicker">PREFERENCES</span><h2>Assistant settings</h2></div><button class="icon-btn" aria-label="Close">×</button></form>
+    <label class="setting-row"><span><b>Speak AI responses</b><small>Read answers aloud using your browser voice</small></span><input id="speakToggle" type="checkbox" checked></label>
+    <label class="setting-row"><span><b>Confirm before opening websites</b><small>Ask before navigating away from this page</small></span><input id="confirmToggle" type="checkbox"></label>
+    <p class="small-note">Voice recognition depends on browser support. Chrome generally works best. Keep this page open while using voice commands.</p>
+    <form method="dialog"><button class="primary-btn full-btn">DONE</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
